@@ -6,6 +6,7 @@ import com.facebook.react.ReactApplication
 import com.facebook.react.ReactHost
 import com.facebook.react.ReactNativeApplicationEntryPoint.loadReactNative
 import com.facebook.react.defaults.DefaultReactHost.getDefaultReactHost
+import com.margelo.nitro.NitroModulesPackage
 
 class MainApplication : Application(), ReactApplication {
 
@@ -14,8 +15,9 @@ class MainApplication : Application(), ReactApplication {
       context = applicationContext,
       packageList =
         PackageList(this).packages.apply {
-          // Packages that cannot be autolinked yet can be added manually here, for example:
-          // add(MyReactNativePackage())
+          // react-native-nitro-modules is not autolinked (no android config in package.json)
+          // and must be registered manually so MMKV v4 (Nitro-based) works correctly.
+          add(NitroModulesPackage())
         },
     )
   }

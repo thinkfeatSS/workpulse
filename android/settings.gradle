@@ -4,3 +4,8 @@ extensions.configure(com.facebook.react.ReactSettingsExtension){ ex -> ex.autoli
 rootProject.name = 'workpulse'
 include ':app'
 includeBuild('../node_modules/@react-native/gradle-plugin')
+
+// react-native-nitro-modules is not picked up by autolinking (no android config in package.json)
+// but is required by react-native-mmkv v4 (Nitro-based).
+include ':react-native-nitro-modules'
+project(':react-native-nitro-modules').projectDir = new File(rootProject.projectDir, '../node_modules/react-native-nitro-modules/android')
